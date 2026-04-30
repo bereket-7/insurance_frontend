@@ -3,8 +3,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/layout/Sidebar';
 import Overview from './pages/Overview';
 import Claims from './pages/Claims';
+import AllClaims from './pages/AllClaims';
+import BatchesList from './pages/BatchesList';
 
-const History = () => <div className="p-8 text-gray-400">History View (Coming Soon)</div>;
 const Settings = () => <div className="p-8 text-gray-400">Settings View (Coming Soon)</div>;
 
 function App() {
@@ -16,7 +17,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Overview />} />
             <Route path="/claims" element={<Claims />} />
-            <Route path="/history" element={<History />} />
+            <Route path="/all-claims" element={<AllClaims />} />
+            <Route path="/batches" element={<BatchesList />} />
             <Route path="/settings" element={<Settings />} />
           </Routes>
         </main>

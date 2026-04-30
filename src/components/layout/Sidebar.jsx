@@ -7,14 +7,16 @@ import {
   XCircle,
   Settings,
   LayoutDashboard,
-  ShieldCheck
+  ShieldCheck,
+  ClipboardList
 } from 'lucide-react';
 
 const Sidebar = () => {
   const navItems = [
     { name: 'Overview', path: '/', icon: LayoutDashboard },
-    { name: 'Pending Claims', path: '/claims', icon: FileText },
-    { name: 'Adjudicated', path: '/history', icon: CheckCircle2 },
+    { name: 'Pending Queue', path: '/claims', icon: FileText },
+    { name: 'Global Audit', path: '/all-claims', icon: ClipboardList },
+    { name: 'EDI Batches', path: '/batches', icon: BarChart3 },
     { name: 'Settings', path: '/settings', icon: Settings },
   ];
 
