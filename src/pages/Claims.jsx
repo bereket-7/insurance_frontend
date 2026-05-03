@@ -45,16 +45,23 @@ const Claims = () => {
   const { data, fetching, error } = result;
 
   const handleAdjudicate = async (claimId, action) => {
-    const res = await adjudicate({
-      input: {
-        claimId: claimId,
-        action: action,
-        reason: action === 'APPROVE' ? 'Approved via Antigravity Dashboard' : 'Denied via Antigravity Dashboard'
+    try {
+      const res = await adjudicate({
+        input: {
+          claimId: claimId,
+          action: action,
+          reason: action === 'APPROVE' ? 'Approved via Antigravity Dashboard' : 'Denied via Antigravity Dashboard'
+        }
+      });
+      
+      if (res.data?.adjudicateClaim?.success) {
+        alert(`Claim ${action === 'APPROVE' ? 'Approved' : 'Denied'} successfully!`);
+        reexecute({ requestPolicy: 'network-only' });
+      } else {
+        alert(`Failed to adjudicate: ${res.data?.adjudicateClaim?.message || res.error?.message || 'Unknown error'}`);
       }
-    });
-    
-    if (res.data?.adjudicateClaim?.success) {
-      reexecute({ requestPolicy: 'network-only' });
+    } catch (err) {
+      alert(`Error: ${err.message}`);
     }
   };
 
