@@ -28,6 +28,15 @@ const GET_PENDING_CLAIMS = `
   }
 `;
 
+const POLL_CLAIMS = `
+  mutation PollClaims {
+    pollIncomingClaims {
+      success
+      message
+    }
+  }
+`;
+
 const ADJUDICATE_CLAIM = `
   mutation Adjudicate($input: AdjudicateClaimInput!) {
     adjudicateClaim(input: $input) {
@@ -40,9 +49,24 @@ const ADJUDICATE_CLAIM = `
 const Claims = () => {
   const [result, reexecute] = useQuery({ query: GET_PENDING_CLAIMS });
   const [adjudicateResult, adjudicate] = useMutation(ADJUDICATE_CLAIM);
+  const [pollResult, poll] = useMutation(POLL_CLAIMS);
   const [searchTerm, setSearchTerm] = React.useState('');
 
   const { data, fetching, error } = result;
+
+  const handlePoll = async () => {
+    try {
+      const res = await poll({});
+      if (res.data?.pollIncomingClaims?.success) {
+        alert(res.data.pollIncomingClaims.message);
+        reexecute({ requestPolicy: 'network-only' });
+      } else {
+        alert(`Polling failed: ${res.data?.pollIncomingClaims?.message || res.error?.message}`);
+      }
+    } catch (err) {
+      alert(`Error: ${err.message}`);
+    }
+  };
 
   const handleAdjudicate = async (claimId, action) => {
     try {
@@ -76,9 +100,18 @@ const Claims = () => {
   return (
     <div className="p-8 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12">
-        <div>
-          <h1 className="text-4xl font-bold text-white tracking-tight mb-2">Claim Queue</h1>
-          <p className="text-gray-400">Manage incoming 837 submissions and trigger 835 dispatch.</p>
+        <div className="flex flex-col md:flex-row md:items-center gap-6">
+          <div>
+            <h1 className="text-4xl font-bold text-white tracking-tight mb-2">Claim Queue</h1>
+            <p className="text-gray-400">Manage incoming 837 submissions and trigger 835 dispatch.</p>
+          </div>
+          <button 
+            onClick={handlePoll}
+            disabled={pollResult.fetching}
+            className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all shadow-lg shadow-blue-900/40 disabled:opacity-50"
+          >
+            <ClipboardList size={18} /> Sync Claims
+          </button>
         </div>
 
         <div className="relative group">
